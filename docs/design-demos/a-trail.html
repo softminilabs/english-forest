@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A · 登山图 — EnglishForest</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+body { background:var(--sky); }
+header { max-width:1240px; margin:0 auto; padding:22px 32px; display:flex; align-items:center; justify-content:space-between; }
+nav { display:flex; align-items:center; gap:30px; font-size:16px; }
+nav > a { color:#24453a; }
+.hero { text-align:center; padding:56px 24px 0; }
+.hero h1 { font-size:clamp(40px,5.6vw,76px); line-height:1.08; letter-spacing:-.5px; color:var(--moss-deep); }
+.hero p { max-width:620px; margin:22px auto 0; font-size:20px; line-height:1.65; color:#2e4a40; }
+.hero .cta { margin-top:30px; display:flex; flex-direction:column; align-items:center; gap:12px; }
+.hero .cta small { font-size:14px; color:#4a6a60; }
+.mountain { max-width:1240px; margin:8px auto 0; }
+.trail { background:var(--paper); padding:96px 24px 110px; }
+.trail .in { max-width:980px; margin:0 auto; display:grid; grid-template-columns:320px 1fr; gap:64px; }
+.trail h2 { font-size:40px; line-height:1.2; color:var(--moss-deep); position:sticky; top:40px; }
+.trail h2 + p { margin-top:16px; font-size:17px; line-height:1.7; color:var(--mute); position:sticky; top:150px; }
+.stops { position:relative; padding-left:34px; }
+.stops::before { content:""; position:absolute; left:9px; top:10px; bottom:10px; border-left:2px dashed #c9d3c6; }
+.stop { position:relative; padding:0 0 38px; }
+.stop::before { content:""; position:absolute; left:-31px; top:8px; width:14px; height:14px; border-radius:50%; background:var(--paper); border:3px solid var(--moss); }
+.stop .row { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+.stop .lv { font-weight:700; font-size:15px; color:#fff; background:var(--moss); border-radius:6px; padding:2px 8px; }
+.stop h3 { font-size:26px; }
+.stop .alt { font-size:15px; color:var(--mute); }
+.stop p { margin-top:8px; font-size:17px; line-height:1.65; color:#3a473f; }
+.stop p em { font-style:normal; color:var(--moss); font-weight:700; }
+@media (max-width:760px) {
+  header { padding:16px 18px; } nav > a { display:none; }
+  .hero { padding-top:30px; } .hero p { font-size:17px; }
+  .trail { padding:64px 20px; } .trail .in { grid-template-columns:1fr; gap:28px; }
+  .trail h2, .trail h2 + p { position:static; } .trail h2 { font-size:32px; }
+}
+</style></head><body>
+<header>
+  <a class="brand" href="#"><img src="../../public/assets/icon-512.png" alt="">EnglishForest</a>
+  <nav><a href="#">课程</a><a href="#">玩法</a><a href="#">单词屋</a>
+    <span class="beta"><a href="https://testflight.apple.com/join/7kFbWUdB">加入内测</a>
+      <span class="qr"><img src="../../public/assets/testflight-qr.svg" alt="TestFlight 二维码"><b>用 iPhone 相机扫一扫</b><span>先装好 TestFlight，再打开链接</span></span></span></nav>
+</header>
+<section class="hero">
+  <h1>学英语，种出一座森林</h1>
+  <p>A1 到 C2 共 360 课，放在一座 3D 大山上。每学完一课得 3 滴水，花开了就种进森林，学得越多，山越绿。</p>
+  <div class="cta"><span class="beta"><a href="https://testflight.apple.com/join/7kFbWUdB">加入 TestFlight 内测</a>
+      <span class="qr" style="right:50%;transform:translate(50%,4px)"><img src="../../public/assets/testflight-qr.svg" alt=""><b>用 iPhone 相机扫一扫</b><span>先装好 TestFlight，再打开链接</span></span></span>
+    <small>iPhone 和 iPad · 需要 iOS 26</small></div>
+  <img class="mountain" src="../../public/assets/img/mountain-zh.webp" alt="英语森林的整座山">
+</section>
+<section class="trail"><div class="in">
+  <div><h2>一座山，六个等级</h2><p>从山脚到峰顶，每个地带是一个等级；地带里一间木屋就是一个单元，走进去就开始上课。</p></div>
+  <div class="stops">
+    <div class="stop"><div class="row"><span class="lv">A1</span><h3>山脚小镇</h3><span class="alt">800 米以下</span></div><p><em>50 课</em> · 打招呼、问路、买东西，从最简单的句子学起。这里能种向日葵和柿子树。</p></div>
+    <div class="stop"><div class="row"><span class="lv">A2</span><h3>峡谷瀑布</h3><span class="alt">800–1200 米</span></div><p><em>50 课</em> · 溪水边的村子。红蘑菇、竹子。</p></div>
+    <div class="stop"><div class="row"><span class="lv">B1</span><h3>松栎林</h3><span class="alt">1200–2200 米</span></div><p><em>90 课</em> · 篝火空地和九间木屋。松树、桃花、夜光蘑菇。</p></div>
+    <div class="stop"><div class="row"><span class="lv">B2</span><h3>红桦坪</h3><span class="alt">2200–2800 米</span></div><p><em>80 课</em> · 红桦、火红枫树。</p></div>
+    <div class="stop"><div class="row"><span class="lv">C1</span><h3>冷杉石海</h3><span class="alt">2800–3400 米</span></div><p><em>60 课</em> · 冷杉、红杉。</p></div>
+    <div class="stop"><div class="row"><span class="lv">C2</span><h3>拔仙台</h3><span class="alt">3400 米以上</span></div><p><em>30 课</em> · 峰顶的冰川湖。杜鹃、杯腺柳。</p></div>
+  </div>
+</div></section>
+</body></html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B · 走进森林 — EnglishForest</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+body { background:var(--moss-deep); color:#f3f1e8; }
+header { position:absolute; inset:0 0 auto; z-index:5; padding:22px 40px; display:flex; align-items:center; justify-content:space-between; }
+nav { display:flex; align-items:center; gap:30px; font-size:16px; } nav > a { color:#d9e3d6; }
+.hero { min-height:100vh; display:grid; grid-template-columns:minmax(380px,1fr) minmax(420px,1.05fr); }
+.copy { display:flex; flex-direction:column; justify-content:center; padding:120px 64px 64px max(40px,calc((100vw - 1280px)/2 + 40px)); }
+.copy h1 { font-size:clamp(44px,5vw,72px); line-height:1.1; letter-spacing:-.5px; }
+.copy p { margin-top:22px; max-width:460px; font-size:19px; line-height:1.7; color:#cbd8cc; }
+.copy .cta { margin-top:34px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+.copy .cta small { color:#9fb3a4; font-size:14px; }
+.beta > a { background:var(--sun); color:#2a2410; } .beta > a:hover { background:#f0c252; }
+.scene { position:relative; overflow:hidden; }
+.scene img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 62%; opacity:0; transition:opacity .9s ease-out; }
+.scene img.on { opacity:1; }
+.scene::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, var(--moss-deep) 0, rgba(31,58,43,0) 22%), linear-gradient(180deg, rgba(20,34,26,.55) 0, rgba(20,34,26,0) 18%); pointer-events:none; }
+.seasons { position:absolute; left:50%; bottom:34px; transform:translateX(-50%); z-index:2; display:flex; gap:6px; padding:6px; border-radius:999px; background:rgba(20,30,24,.55); backdrop-filter:blur(10px); }
+.seasons button { font:inherit; font-size:16px; color:#e8efe6; background:none; border:0; padding:8px 18px; border-radius:999px; cursor:pointer; transition:background .25s, color .25s; }
+.seasons button.on { background:#f3f1e8; color:var(--moss-deep); font-weight:700; }
+.loop { background:var(--paper); color:var(--ink); padding:100px 40px 110px; }
+.loop h2 { text-align:center; font-size:40px; color:var(--moss-deep); }
+.loop > p { text-align:center; margin-top:14px; font-size:18px; color:var(--mute); }
+.steps { max-width:1180px; margin:56px auto 0; display:grid; grid-template-columns:repeat(4,1fr); gap:28px; }
+.step figure { aspect-ratio:3/4; border-radius:22px; overflow:hidden; background:#e8ece4; }
+.step figure img { width:100%; height:100%; object-fit:cover; object-position:50% 20%; }
+.step h3 { margin-top:18px; font-size:22px; } .step h3 b { color:var(--moss); margin-right:8px; }
+.step p { margin-top:6px; font-size:16px; line-height:1.65; color:#46524a; }
+@media (max-width:860px) {
+  header { padding:16px 18px; } nav > a { display:none; }
+  .hero { grid-template-columns:1fr; } .copy { padding:96px 22px 36px; } .copy p { font-size:17px; }
+  .scene { height:72vh; } .scene::after { background:linear-gradient(180deg, var(--moss-deep) 0, rgba(31,58,43,0) 18%); }
+  .steps { grid-template-columns:1fr 1fr; gap:18px; } .loop { padding:64px 18px; } .loop h2 { font-size:32px; }
+}
+</style></head><body>
+<header>
+  <a class="brand" href="#"><img src="../../public/assets/icon-512.png" alt="">EnglishForest</a>
+  <nav><a href="#">课程</a><a href="#">玩法</a><a href="#">单词屋</a>
+    <span class="beta"><a href="https://testflight.apple.com/join/7kFbWUdB">加入内测</a>
+      <span class="qr"><img src="../../public/assets/testflight-qr.svg" alt="TestFlight 二维码"><b>用 iPhone 相机扫一扫</b><span>先装好 TestFlight，再打开链接</span></span></span></nav>
+</header>
+<section class="hero">
+  <div class="copy">
+    <h1>走进森林，<br>一间木屋上一课</h1>
+    <p>英语森林把 A1 到 C2 的 360 课放进一座 3D 大山。在林子里走一走，推门进木屋就是这个单元的课；学完一课得 3 滴水，把花浇开、种进森林。</p>
+    <div class="cta"><span class="beta left"><a href="https://testflight.apple.com/join/7kFbWUdB">加入 TestFlight 内测</a>
+      <span class="qr"><img src="../../public/assets/testflight-qr.svg" alt=""><b>用 iPhone 相机扫一扫</b><span>先装好 TestFlight，再打开链接</span></span></span>
+      <small>iPhone 和 iPad · 需要 iOS 26</small></div>
+  </div>
+  <div class="scene">
+    <img src="img/season-spring.webp" alt="春天的松栎林">
+    <img class="on" src="img/season-summer.webp" alt="夏天的松栎林">
+    <img src="img/season-autumn.webp" alt="秋天的松栎林">
+    <img src="img/season-winter.webp" alt="冬天的松栎林">
+    <div class="seasons"><button>春</button><button class="on">夏</button><button>秋</button><button>冬</button></div>
+  </div>
+</section>
+<section class="loop">
+  <h2>学一课，森林就绿一点</h2>
+  <p>四步一个来回，每天回来接着走。</p>
+  <div class="steps">
+    <div class="step"><figure><img src="img/scene-cabins.webp" alt=""></figure><h3><b>1</b>走进木屋</h3><p>每个地带里一间木屋是一个单元，走到门口点「进去」。</p></div>
+    <div class="step"><figure><img src="../../public/assets/img/lesson-chunk-zh.webp" alt=""></figure><h3><b>2</b>学完一课</h3><p>课文、详解、练习、口语四页，一课学完得 3 滴水。</p></div>
+    <div class="step"><figure><img src="img/greenhouse-zh.webp" alt=""></figure><h3><b>3</b>花房浇花</h3><p>水滴浇给玻璃花房里的花，从种子长到开花。</p></div>
+    <div class="step"><figure><img src="img/my-forest-zh.webp" alt=""></figure><h3><b>4</b>种进森林</h3><p>长成的花种进这一级的林子，我的森林里都看得到。</p></div>
+  </div>
+</section>
+<script>
+const imgs=[...document.querySelectorAll('.scene img')], btns=[...document.querySelectorAll('.seasons button')];
+btns.forEach((b,i)=>b.onclick=()=>{ imgs.forEach((m,j)=>m.classList.toggle('on',i===j)); btns.forEach((x,j)=>x.classList.toggle('on',i===j)); });
+</script>
+</body></html>

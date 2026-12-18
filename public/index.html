@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EnglishForest · 英语森林</title>
+<meta name="description" content="英语森林：A1 到 C2 共 360 课，放在一座 3D 大山上。学完一课得 3 滴水，把花浇开，种进森林。">
+<link rel="icon" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="styles/site.css">
+</head>
+<body>
+<div class="page">
+<div class="top">
+  <header class="bar">
+    <a class="brand" href="#"><img src="assets/icon-512.png" alt=""><span>EnglishForest</span></a>
+    <nav>
+      <a class="link" href="#screens" data-t="navScreens">截图</a>
+      <a class="link" href="#courses" data-t="navCourses">课程</a>
+      <span class="lang" role="group" aria-label="Language"><button data-lang="zh">中</button><button data-lang="en">EN</button></span>
+      <span class="beta">
+        <a href="https://testflight.apple.com/join/7kFbWUdB" data-t="navBeta">加入内测</a>
+        <span class="qr"><img src="assets/testflight-qr.svg" alt="TestFlight"><b data-t="qrTitle">用 iPhone 相机扫一扫</b><span data-t="qrHint">先装好 TestFlight，再打开链接</span></span>
+      </span>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p data-t="heroText">A1 到 C2 共 360 课，放在一座 3D 大山上。
+读、听、练、说一课学完，得 3 滴水，把花浇开，种进森林。</p>
+    <small class="needs" data-t="needs">iPhone 和 iPad · 需要 iOS 26</small>
+    <div id="island" class="island">
+      <div class="stage">
+        <img class="fallback" data-img="mountain" src="assets/img/mountain-zh.webp" alt="">
+      </div>
+      <div class="controls">
+        <div class="ctl"><span data-t="ctlTime">时间</span><div class="seg" data-key="time"><button type="button" data-v="day" aria-pressed="true" data-t="day">白天</button><button type="button" data-v="night" aria-pressed="false" data-t="night">夜里</button></div></div>
+        <div class="ctl"><span data-t="ctlSeason">季节</span><div class="seg" data-key="season"><button type="button" data-v="spring" aria-pressed="false" data-t="spring">春</button><button type="button" data-v="summer" aria-pressed="false" data-t="summer">夏</button><button type="button" data-v="autumn" aria-pressed="false" data-t="autumn">秋</button><button type="button" data-v="winter" aria-pressed="false" data-t="winter">冬</button></div></div>
+        <div class="ctl"><span data-t="ctlZone">看</span><div class="seg" data-key="zone"><button type="button" data-v="all" aria-pressed="true" data-t="wholeIsland">全岛</button><button type="button" data-v="a1" aria-pressed="false">A1</button><button type="button" data-v="a2" aria-pressed="false">A2</button><button type="button" data-v="b1" aria-pressed="false">B1</button><button type="button" data-v="b2" aria-pressed="false">B2</button><button type="button" data-v="c1" aria-pressed="false">C1</button><button type="button" data-v="c2" aria-pressed="false">C2</button></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="screens" id="screens">
+  <h2 data-t="screensTitle">App 里的样子</h2>
+  <div class="phones">
+    <figure><div class="phone"><img data-img="lesson-chunk" src="assets/img/lesson-chunk-zh.webp" alt="" loading="lazy"></div><figcaption data-t="shotLesson">课文逐句朗读，语块点开看用法</figcaption></figure>
+    <figure class="pad"><div class="phone"><img data-img="ipad-forest" src="assets/img/ipad-forest-zh.webp" alt="" loading="lazy"></div><figcaption data-t="shotForest">在 3D 森林里走，一间木屋是一个单元</figcaption></figure>
+    <figure><div class="phone"><img data-img="word-detail" src="assets/img/word-detail-zh.webp" alt="" loading="lazy"></div><figcaption data-t="shotWord">7298 个词，个个有图有声</figcaption></figure>
+    <figure class="pad"><div class="phone"><img data-img="ipad-greenhouse" src="assets/img/ipad-greenhouse-zh.webp" alt="" loading="lazy"></div><figcaption data-t="shotGreenhouse">学一课得 3 滴水，把花浇开</figcaption></figure>
+    <figure><div class="phone"><img data-img="widgets-home" src="assets/img/widgets-home-zh.webp" alt="" loading="lazy"></div><figcaption data-t="shotWidgets">不打开也能看到花长到哪了</figcaption></figure>
+  </div>
+</section>
+
+<section class="seasons">
+  <h2 data-t="seasonsTitle">春夏秋冬，森林跟着变</h2>
+  <p class="lead" data-t="seasonsText">季节跟着日子走，也可以自己切换。</p>
+  <div class="four">
+    <figure><img data-img="season-spring" src="assets/img/season-spring-zh.webp" alt="" loading="lazy"><figcaption data-t="spring">春</figcaption></figure>
+    <figure><img data-img="season-summer" src="assets/img/season-summer-zh.webp" alt="" loading="lazy"><figcaption data-t="summer">夏</figcaption></figure>
+    <figure><img data-img="season-autumn" src="assets/img/season-autumn-zh.webp" alt="" loading="lazy"><figcaption data-t="autumn">秋</figcaption></figure>
+    <figure><img data-img="season-winter" src="assets/img/season-winter-zh.webp" alt="" loading="lazy"><figcaption data-t="winter">冬</figcaption></figure>
+  </div>
+</section>
+
+<section class="courses" id="courses">
+  <h2 data-t="coursesTitle">A1 到 C2，360 课</h2>
+  <div class="levels" role="tablist"></div>
+  <div class="panel" role="tabpanel"></div>
+</section>
+
+<footer class="end">
+  <div class="join">
+    <div>
+      <h2 data-t="joinTitle">加入内测</h2>
+      <ol>
+        <li data-t="join1">在 iPhone 或 iPad 上安装 TestFlight</li>
+        <li><span class="only-hover" data-t="join2">扫右边的二维码，或点下面的按钮</span><span class="only-touch" data-t="join2Touch">在这台设备上直接点下面的按钮</span></li>
+        <li data-t="join3">在 TestFlight 里点「接受」，再安装英语森林</li>
+      </ol>
+      <a class="button" href="https://testflight.apple.com/join/7kFbWUdB" data-t="heroBeta">加入 TestFlight 内测</a>
+      <p class="needs" data-t="needs">iPhone 和 iPad · 需要 iOS 26</p>
+    </div>
+    <img class="qr-big" src="assets/testflight-qr.svg" alt="TestFlight">
+  </div>
+  <div class="small">
+    <span>© 2026 softminilabs</span>
+    <a href="https://softminilabs.github.io/index.html" data-t="moreApps">更多 App</a>
+    <a href="https://softminilabs.github.io/privacy.html" data-t="privacy">隐私政策</a>
+  </div>
+</footer>
+</div>
+<script src="src/courses.js"></script>
+<script src="src/site.js"></script>
+<!-- three.js 和 product.html 用同一版（r128，非 module），island.js 靠全局 THREE；放在项目里，不依赖外部 CDN -->
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="src/island.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C · 产品页 — EnglishForest</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+body { background:#f4f6f1; }
+.top { background:radial-gradient(120% 80% at 50% 0%, #2f6b4f 0, #1f3a2b 55%, #16291f 100%); color:#f3f1e8; overflow:hidden; }
+header { max-width:1240px; margin:0 auto; padding:22px 32px; display:flex; align-items:center; justify-content:space-between; }
+nav { display:flex; align-items:center; gap:30px; font-size:16px; } nav > a { color:#cfdccf; }
+.beta > a { background:#f3f1e8; color:var(--moss-deep); } .beta > a:hover { background:#fff; }
+.hero { text-align:center; padding:28px 24px 0; }
+.hero .icon { width:76px; height:76px; border-radius:18px; margin:0 auto 18px; box-shadow:0 10px 30px rgba(0,0,0,.3); }
+.hero h1 { font-size:clamp(42px,5.4vw,74px); line-height:1.08; letter-spacing:-.5px; }
+.hero p { max-width:600px; margin:20px auto 0; font-size:19px; line-height:1.7; color:#c9d7cb; }
+.hero .cta { margin-top:30px; display:flex; flex-direction:column; align-items:center; gap:12px; }
+.hero .cta small { font-size:14px; color:#9db2a2; }
+.phones { position:relative; height:560px; max-width:1000px; margin:40px auto 0; }
+.phone { position:absolute; bottom:-180px; width:300px; padding:10px; border-radius:50px; background:#0e1511; box-shadow:0 30px 80px rgba(0,0,0,.45); }
+.phone img { border-radius:40px; }
+.phone.l { left:calc(50% - 470px); transform:rotate(-8deg); bottom:-230px; }
+.phone.m { left:calc(50% - 160px); z-index:2; width:320px; }
+.phone.r { left:calc(50% + 170px); transform:rotate(8deg); bottom:-230px; }
+.tabs { max-width:1120px; margin:0 auto; padding:110px 32px; display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+.tabs h2 { grid-column:1/-1; font-size:40px; color:var(--moss-deep); }
+.tabs h2 + p { grid-column:1/-1; margin-top:-8px; font-size:18px; color:var(--mute); }
+.card { background:#fff; border-radius:24px; padding:26px 24px 28px; }
+.card b { display:block; font-size:24px; color:var(--moss); }
+.card p { margin-top:10px; font-size:16px; line-height:1.7; color:#3e4a43; }
+@media (max-width:860px) {
+  header { padding:16px 18px; } nav > a { display:none; }
+  .phones { height:420px; } .phone { width:200px; border-radius:36px; padding:7px; } .phone img { border-radius:30px; }
+  .phone.l { left:calc(50% - 250px); } .phone.m { left:calc(50% - 105px); width:210px; } .phone.r { left:calc(50% + 50px); }
+  .tabs { grid-template-columns:1fr; padding:64px 18px; } .tabs h2 { font-size:32px; }
+}
+</style></head><body>
+<div class="top">
+<header>
+  <a class="brand" href="#"><img src="../../public/assets/icon-512.png" alt="">EnglishForest</a>
+  <nav><a href="#">课程</a><a href="#">玩法</a><a href="#">单词屋</a>
+    <span class="beta"><a href="https://testflight.apple.com/join/7kFbWUdB">加入内测</a>
+      <span class="qr"><img src="../../public/assets/testflight-qr.svg" alt="TestFlight 二维码"><b>用 iPhone 相机扫一扫</b><span>先装好 TestFlight，再打开链接</span></span></span></nav>
+</header>
+<section class="hero">
+  <img class="icon" src="../../public/assets/icon-512.png" alt="">
+  <h1>英语森林</h1>
+  <p>360 课情景课文放在一座 3D 大山上。读、听、练、说一课学完，得 3 滴水，把花浇开，种进森林。</p>
+  <div class="cta"><span class="beta"><a href="https://testflight.apple.com/join/7kFbWUdB">加入 TestFlight 内测</a>
+      <span class="qr" style="right:50%;transform:translate(50%,4px)"><img src="../../public/assets/testflight-qr.svg" alt=""><b>用 iPhone 相机扫一扫</b><span>先装好 TestFlight，再打开链接</span></span></span>
+    <small>iPhone 和 iPad · 需要 iOS 26</small></div>
+  <div class="phones">
+    <div class="phone l"><img src="../../public/assets/img/lesson-chunk-zh.webp" alt=""></div>
+    <div class="phone m"><img src="img/forest-zh.webp" alt=""></div>
+    <div class="phone r"><img src="img/greenhouse-zh.webp" alt=""></div>
+  </div>
+</section>
+</div>
+<section class="tabs">
+  <h2>一课四页</h2><p>同一篇课文，从读懂到说出口。</p>
+  <div class="card"><b>课文</b><p>逐句英音朗读，中文翻译随时看。课里的语块高亮，点一下看意思和用法。</p></div>
+  <div class="card"><b>详解</b><p>讲本课的词和语法，每条都配例句。</p></div>
+  <div class="card"><b>练习</b><p>理解题、填空、听写、中译英、排句子，答完马上知道对错。</p></div>
+  <div class="card"><b>口语</b><p>逐句跟读，把你说的话转成文字，看哪些词说到了；再按情景做角色对话。</p></div>
+</section>
+</body></html>

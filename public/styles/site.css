@@ -1,0 +1,149 @@
+/* 岁时宋体只截了页面上用到的汉字（README 里有重新截的命令），只管中文，英文和数字仍走 Charter */
+@font-face { font-family:"Sundial Song"; font-weight:400; font-display:swap; src:url(../assets/fonts/sundial-song-regular.woff2) format("woff2"); unicode-range:U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+FF00-FFEF; }
+@font-face { font-family:"Sundial Song"; font-weight:700; font-display:swap; src:url(../assets/fonts/sundial-song-bold.woff2) format("woff2"); unicode-range:U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+FF00-FFEF; }
+:root {
+  --moss:#2f6b4f; --moss-deep:#1f3a2b; --moss-dark:#16291f; --paper:#fbfaf6; --mist:#f1f4ee;
+  --ink:#1d2a22; --mute:#5f6b63; --line:#e1e6dd; --cream:#f3f1e8;
+  /* 和 App 一样：英文 Charter，中文岁时宋体。不要 Georgia：它的数字高低错落，360、A1 看着怪 */
+  --serif:Charter, "Bitstream Charter", "Sundial Song", Cambria, "Songti SC", serif;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { font-family:var(--serif); color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased; }
+a { color:inherit; text-decoration:none; }
+img { display:block; max-width:100%; }
+button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+
+/* 换语言时整页先淡出、换好字再淡入，不让文字啪地一下变掉 */
+.page { transition:opacity .18s ease-out; }
+.page.swapping { opacity:0; }
+
+/* 首屏 */
+.top { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; background:radial-gradient(120% 80% at 50% 0%, #2f6b4f 0, var(--moss-deep) 55%, var(--moss-dark) 100%); color:var(--cream); overflow:hidden; }
+.bar { width:100%; max-width:1240px; margin:0 auto; padding:22px 32px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:19px; }
+.brand img { width:34px; height:34px; border-radius:8px; }
+nav { display:flex; align-items:center; gap:26px; font-size:16px; }
+nav .link { color:#cfdccf; transition:color .2s; }
+nav .link:hover { color:#fff; }
+.lang { display:flex; padding:3px; border-radius:999px; background:rgba(255,255,255,.08); }
+.lang button { padding:5px 11px; border-radius:999px; font-size:14px; color:#cfdccf; transition:background .25s, color .25s; }
+.lang button.on { background:var(--cream); color:var(--moss-deep); font-weight:700; }
+
+.hero { flex:1; display:flex; flex-direction:column; align-items:center; text-align:center; padding:40px 24px 56px; animation:rise .7s ease-out both; }
+/* 中文按句子断行（文案里写了换行），免得「学完」被拆到两行；英文让浏览器平均断 */
+.hero p { max-width:680px; margin:0 auto; font-size:22px; line-height:1.65; color:var(--cream); white-space:pre-line; text-wrap:balance; }
+.hero .needs { display:block; margin-top:14px; font-size:14px; color:#9db2a2; }
+/* 首屏正好一个窗口高：3D 岛按 flex 吃掉文字和按钮以外剩下的高度；窗口太矮时至少留 300px */
+.island { flex:1; width:100%; max-width:1180px; margin-top:30px; display:flex; flex-direction:column; gap:16px; min-height:0; }
+.stage { position:relative; flex:1 1 0; min-height:300px; }
+.stage canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+.stage .fallback { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding:16px; }
+.island.live .fallback { visibility:hidden; }
+.tag { position:absolute; left:0; top:0; display:flex; gap:6px; padding:4px 11px; border-radius:999px; border:1.5px solid var(--moss); background:rgba(251,251,246,.95);
+  color:var(--ink); font:600 14px/1.4 var(--serif); white-space:nowrap; cursor:pointer; }
+.tag b { color:var(--moss); }
+.tag[hidden] { display:none; }
+.controls { display:flex; flex-wrap:wrap; justify-content:center; gap:10px 22px; }
+.ctl { display:flex; align-items:center; gap:9px; }
+.ctl > span { font-size:14px; color:#a9bcad; }
+.seg { display:inline-flex; flex-wrap:wrap; padding:3px; border-radius:999px; background:rgba(255,255,255,.08); }
+.seg button { min-height:34px; padding:7px 13px; border-radius:999px; font-size:15px; color:#dbe5da; transition:background .25s, color .25s; }
+.seg button:hover { color:#fff; }
+.seg button[aria-pressed="true"] { background:var(--cream); color:var(--moss-deep); font-weight:700; }
+.tag:focus-visible, .seg button:focus-visible { outline:2px solid var(--cream); outline-offset:2px; }
+@keyframes rise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+/* 加入内测按钮和二维码：只有能悬停的设备才弹二维码，手机上就是一个链接 */
+.beta { position:relative; display:inline-block; }
+.beta > a, .button { white-space:nowrap; display:inline-flex; align-items:center; padding:11px 20px; border-radius:999px; background:var(--cream); color:var(--moss-deep); font-weight:700; font-size:16px; transition:background .2s; }
+.beta > a:hover, .button:hover { background:#fff; }
+.qr { position:absolute; top:calc(100% + 12px); right:0; width:232px; padding:16px; border-radius:18px; background:#fff; color:var(--ink);
+  box-shadow:0 18px 50px rgba(10,25,18,.28), 0 2px 8px rgba(10,25,18,.1); text-align:center; font-size:14px; line-height:1.5;
+  opacity:0; visibility:hidden; transform:translateY(4px); transition:opacity .28s ease-out, transform .28s ease-out, visibility 0s .28s; z-index:20; }
+.qr img { width:200px; height:200px; margin:0 auto 10px; }
+.qr b { display:block; font-size:15px; margin-bottom:2px; }
+.qr span { color:var(--mute); }
+@media (hover:hover) {
+  .beta:hover .qr, .beta:focus-within .qr { opacity:1; visibility:visible; transform:none; transition-delay:0s; }
+}
+
+/* 截图 */
+section h2 { font-size:clamp(30px,3.4vw,42px); line-height:1.2; color:var(--moss-deep); text-align:center; }
+/* 每一屏至少一个窗口高，内容在里面上下居中 */
+.screens, .seasons, .end { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; justify-content:center; }
+.screens { padding:64px 24px; background:var(--paper); }
+/* iPhone 和 iPad 交错排：iPad 那一列宽 1.85 倍，底边对齐，iPad 比 iPhone 略高一点。
+   整排宽度受窗口高度限制，保证这一屏放得下：iPad 高 ≈ 宽 × 4/3，(窗口高 − 标题和说明约 308px) 换算回整排宽度 */
+.phones { width:100%; max-width:min(1240px, calc((100svh - 308px) * 2.717 + 96px)); margin:52px auto 0; display:grid; grid-template-columns:1fr 1.85fr 1fr 1.85fr 1fr; gap:24px; align-items:end; }
+.phones figure { text-align:center; }
+.phone { padding:7px; border-radius:36px; background:#121a15; box-shadow:0 18px 40px rgba(20,40,30,.16); }
+.phone img { border-radius:29px; width:100%; aspect-ratio:1206/2622; object-fit:cover; }
+.pad .phone { padding:9px; border-radius:30px; }
+.pad .phone img { border-radius:21px; aspect-ratio:2064/2752; }
+.phones figcaption { margin-top:16px; font-size:16px; line-height:1.55; color:#3e4a43; padding:0 4px; }
+
+/* 四季 */
+.seasons { padding:64px 24px; background:var(--moss-deep); color:var(--cream); }
+.seasons h2 { color:var(--cream); }
+.seasons .lead { margin-top:14px; text-align:center; font-size:18px; color:#b9c9bc; }
+/* 四张 3:4 的图一排，宽度同样受窗口高度限制：图高 ≈ (宽 − 3 个间距) / 4 × 4/3 */
+.four { width:100%; max-width:min(1180px, calc((100svh - 300px) * 3 + 54px)); margin:48px auto 0; display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.four img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:22px; }
+.four figcaption { margin-top:14px; text-align:center; font-size:20px; font-weight:700; }
+
+/* 课程 */
+/* 课题列表长短跟着等级变（B1 有 90 课），只保证至少一屏，内容从上往下排 */
+.courses { min-height:100vh; min-height:100svh; padding:88px 24px 96px; background:var(--mist); }
+.levels { max-width:960px; margin:40px auto 0; display:grid; grid-template-columns:repeat(6,1fr); gap:8px; padding:6px; border-radius:20px; background:#e3e9df; }
+.levels button { padding:12px 6px 11px; border-radius:15px; text-align:center; transition:background .25s, color .25s; }
+.levels button b { display:block; font-size:22px; }
+.levels button span { display:block; margin-top:2px; font-size:14px; color:var(--mute); transition:color .25s; }
+.levels button:hover { background:rgba(255,255,255,.55); }
+.levels button.on { background:var(--moss); color:#fff; }
+.levels button.on span { color:#d7e6da; }
+.panel { max-width:1120px; margin:34px auto 0; transition:opacity .2s ease-out; }
+.panel.swapping { opacity:0; }
+.panel .head { text-align:center; font-size:17px; color:var(--mute); }
+.panel .head b { color:var(--ink); font-size:20px; margin-right:6px; }
+.units { margin-top:30px; display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px; align-items:start; }
+.unit { padding:20px 22px 18px; border-radius:20px; background:#fff; }
+.unit h3 { font-size:19px; line-height:1.35; }
+.unit h3 small { display:block; font-size:13px; font-weight:400; color:var(--moss); margin-bottom:2px; }
+.unit h3 i { font-weight:400; color:var(--mute); font-size:16px; margin-left:6px; }
+.unit ol { list-style:none; margin-top:10px; }
+.unit li { display:flex; gap:12px; padding:6px 0; font-size:16px; line-height:1.45; border-top:1px solid var(--line); }
+.unit li span { flex:none; width:24px; color:#98a59b; font-variant-numeric:tabular-nums; }
+
+/* 页脚 */
+.end { background:var(--moss-dark); color:var(--cream); padding:64px 24px 34px; }
+.end .join { margin:auto; }
+.join { width:100%; max-width:880px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:48px; }
+.join h2 { font-size:clamp(30px,3.4vw,42px); line-height:1.2; color:var(--cream); text-align:left; }
+.join ol { margin:20px 0 26px 22px; font-size:17px; line-height:1.9; color:#d0dccf; }
+.join .needs { margin-top:12px; font-size:14px; color:#9db2a2; }
+.qr-big { width:220px; height:220px; padding:12px; border-radius:20px; background:#fff; flex:none; }
+.small { width:100%; max-width:880px; margin:70px auto 0; padding-top:22px; border-top:1px solid rgba(255,255,255,.12); display:flex; gap:24px; font-size:14px; color:#9db2a2; }
+.small a:hover { color:#fff; }
+
+@media (max-width:900px) {
+  .phones { grid-template-columns:52% 92% 52% 92% 52%; overflow-x:auto; scroll-snap-type:x mandatory; padding:0 24% 10px; margin-left:-24px; margin-right:-24px; gap:18px; }
+  .phones figure { scroll-snap-align:center; }
+  .levels { grid-template-columns:repeat(3,1fr); }
+  .four { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:640px) {
+  .bar { padding:16px 18px; } nav { gap:12px; } nav .link { display:none; }
+  .brand { font-size:16px; gap:8px; } .brand img { width:30px; height:30px; } .beta > a { padding:8px 13px; font-size:14px; }
+  .lang button { padding:4px 9px; }
+  .hero p { font-size:18px; }
+  .hero { padding-bottom:28px; } .stage { min-height:280px; } .controls { gap:8px 14px; } .seg button { padding:6px 10px; font-size:14px; }
+  .screens, .courses, .seasons { padding:56px 18px; }
+  .join { flex-direction:column; align-items:flex-start; } .qr-big { display:none; }
+  .small { flex-wrap:wrap; gap:14px 20px; }
+}
+
+@media (hover:none) { .only-hover { display:none; } }
+@media (hover:hover) { .only-touch { display:none; } }
+/* 窄屏放不下名字、语言和按钮三样，名字收掉；首屏标题下面紧跟着就是 App 名 */
+@media (max-width:430px) { .brand span { display:none; } }

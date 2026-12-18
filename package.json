@@ -1,0 +1,10 @@
+{
+  "name": "english-forest",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "EnglishForest 英语森林：iOS App 的介绍网站",
+  "scripts": {
+    "serve": "node scripts/serve.mjs"
+  }
+}
