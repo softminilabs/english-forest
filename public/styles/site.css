@@ -2,14 +2,14 @@
 @font-face { font-family:"Sundial Song"; font-weight:400; font-display:swap; src:url(../assets/fonts/sundial-song-regular.woff2) format("woff2"); unicode-range:U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+FF00-FFEF; }
 @font-face { font-family:"Sundial Song"; font-weight:700; font-display:swap; src:url(../assets/fonts/sundial-song-bold.woff2) format("woff2"); unicode-range:U+3000-303F, U+3400-4DBF, U+4E00-9FFF, U+FF00-FFEF; }
 :root {
-  --moss:#2f6b4f; --moss-deep:#1f3a2b; --moss-dark:#16291f; --paper:#fbfaf6; --mist:#f1f4ee;
+  --moss:#296a4a; --moss-deep:#1f3a2b; --moss-dark:#16291f; --paper:#fbfaf6; --mist:#f1f4ee;
   --ink:#1d2a22; --mute:#5f6b63; --line:#e1e6dd; --cream:#f3f1e8;
   /* 和 App 一样：英文 Charter，中文岁时宋体。不要 Georgia：它的数字高低错落，360、A1 看着怪 */
   --serif:Charter, "Bitstream Charter", "Sundial Song", Cambria, "Songti SC", serif;
 }
 * { box-sizing:border-box; margin:0; padding:0; }
 html { scroll-behavior:smooth; }
-body { font-family:var(--serif); color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased; }
+body { font-family:var(--serif); color:var(--ink); background:var(--moss); -webkit-font-smoothing:antialiased; }
 a { color:inherit; text-decoration:none; }
 img { display:block; max-width:100%; }
 button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
@@ -19,7 +19,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .page.swapping { opacity:0; }
 
 /* 首屏 */
-.top { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; background:radial-gradient(120% 80% at 50% 0%, #2f6b4f 0, var(--moss-deep) 55%, var(--moss-dark) 100%); color:var(--cream); overflow:hidden; }
+.top { min-height:100vh; min-height:100svh; display:flex; flex-direction:column; background:radial-gradient(120% 80% at 50% 0%, var(--moss) 0, var(--moss-deep) 55%, var(--moss-dark) 100%); color:var(--cream); overflow:hidden; }
 .bar { width:100%; max-width:1240px; margin:0 auto; padding:22px 32px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
 .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:19px; }
 .brand img { width:34px; height:34px; border-radius:8px; }
